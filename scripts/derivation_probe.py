@@ -365,8 +365,10 @@ def refuse_untrusted(head, **paths):
 def _git(root, *args):
     """Output of a read-only git command in `root`, or None."""
     try:
+        # UTF-8 whatever the locale: `git show` returns Lean sources (ℕ, ≤, →), and Windows'
+        # default code page would garble them, so unchanged theorems would look changed
         r = subprocess.run(["git", "-c", "core.fsmonitor=false", "-C", str(root), *args],
-                           capture_output=True, text=True, timeout=60)
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
     except (OSError, subprocess.TimeoutExpired):
         return None
     return r.stdout if r.returncode == 0 else None
@@ -695,7 +697,8 @@ class LeanEnv:
         elan = Path(elan_home).resolve() if elan_home else (Path.home() / ".elan")
         env = LP.project_env(lean_project, elan if elan.is_dir() else None)
         lean = LP.find_exe("lean", elan if elan.is_dir() else None)
-        prefix = subprocess.check_output([lean, "--print-prefix"], cwd=lean_project, env=env, text=True).strip()
+        prefix = subprocess.check_output([lean, "--print-prefix"], cwd=lean_project, env=env, text=True,
+                                         encoding="utf-8", errors="replace").strip()
         lake = LP.find_exe("lake", elan if elan.is_dir() else None)
         mathlib_path = LP.lake_lean_path(lean_project, env, lake, None)
         V = _load_sandbox_module()
@@ -817,7 +820,8 @@ def available_memory():
         pass
     if sys.platform == "darwin":
         try:
-            out = subprocess.run(["/usr/bin/vm_stat"], capture_output=True, text=True, timeout=10).stdout
+            out = subprocess.run(["/usr/bin/vm_stat"], capture_output=True, text=True, encoding="utf-8",
+                                 errors="replace", timeout=10).stdout
         except (OSError, subprocess.TimeoutExpired):
             return None
         page = re.search(r"page size of (\d+) bytes", out)

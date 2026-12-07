@@ -1,5 +1,6 @@
 """Tests for derivation_probe.py (standard library only; no Lean is run)."""
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -511,7 +512,7 @@ USES_EXT = "import GoldbachCircleToolkit.ExtKit\n\nnamespace GoldbachCircleToolk
 
 def git(cwd, *args):
     subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false",
-                    *args], cwd=cwd, check=True, capture_output=True, text=True)
+                    *args], cwd=cwd, check=True, capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 
 @unittest.skipUnless(shutil.which("git"), "needs git")
@@ -530,7 +531,8 @@ class BehindMainTests(unittest.TestCase):
                               K + "ExtKit.lean": EXT_V1, K + "UsesExtKit.lean": USES_EXT})
         git(cls.base, "add", "-A")
         git(cls.base, "commit", "-q", "-m", "v1")
-        cls.v1 = subprocess.run(["git", "rev-parse", "HEAD"], cwd=cls.base, capture_output=True, text=True).stdout.strip()
+        cls.v1 = subprocess.run(["git", "rev-parse", "HEAD"], cwd=cls.base, capture_output=True, text=True,
+                                encoding="utf-8", errors="replace").stdout.strip()
         git(cls.base, "worktree", "add", "-q", "-b", "pr", str(cls.head))
         write_tree(cls.head, {K + "ExtKit.lean": EXT_PR,
                               K + "NewKit.lean": NEW_KIT.replace("import Mathlib\n", "import Mathlib\n"
@@ -547,6 +549,18 @@ class BehindMainTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
+
+    def test_git_output_is_read_as_utf8_whatever_the_locale(self):
+        # a child Python with a non-UTF-8 locale (ASCII here; Windows' code page, such as cp1252
+        # or cp936, by default): `git show` of a Lean source must still come back intact
+        code = ("import sys; sys.path.insert(0, sys.argv[1]); from scripts import derivation_probe as D; "
+                "out = D._git(sys.argv[2], 'show', 'HEAD:lean/GoldbachCircleToolkit/ExtKit.lean'); "
+                "sys.stdout.buffer.write((out if out is not None else 'NONE').encode('utf-8'))")
+        env = dict(os.environ, PYTHONUTF8="0", PYTHONCOERCECLOCALE="0", LC_ALL="C", PYTHONDONTWRITEBYTECODE="1")
+        r = subprocess.run([sys.executable, "-c", code, str(ROOT), str(self.head)], env=env,
+                           capture_output=True, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stderr.decode("utf-8", "replace"))
+        self.assertEqual(r.stdout.decode("utf-8"), EXT_PR)
 
     def test_changes_are_measured_from_the_merge_base(self):
         self.assertEqual(self.man["merge_base"], self.v1)
