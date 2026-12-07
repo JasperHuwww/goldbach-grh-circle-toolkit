@@ -17,12 +17,12 @@ The tool never calls a model and never posts anything. It is a reviewer-side too
 
 | step | who | what |
 |---|---|---|
-| 0 | scheduled | `warm` the shared cache from main, for example daily, so that no review pays for compiling main's kits |
+| 0 | reviewer, optional | `warm` the shared cache from main before a batch where you expect several probes. Otherwise the first `build` after main moves compiles the changed kits itself. A scheduled `warm` mostly prepares for probes that never happen: about 13 minutes of Lean at `--jobs 1` |
 | 1 | reviewer | pick the targets: theorems the related-results check flags (`--flagged-only`) or ones the reviewer suspects (`--targets`); then `prepare` against a main checkout: task files and `BRIEF.md` |
 | 2 | reviewer | `build` the tasks: main's shortlisted kits (from the cache) and the pull request's modules, in the sandbox. `--tasks` builds only some of them |
 | 3 | the reviewer's agent | reads `BRIEF.md`, works through the tasks with `run` (sandboxed), writes `proofs/<ID>.lean`, or `proofs/<ID>.txt` with a reason when it gives up |
 | 4 | reviewer | `verify --md`; the table and the proofs go into the review |
-| 5 | reviewer | for each derived theorem: is it a specialisation, a re-proof of a main lemma inside the pull request, or ordinary reuse of a general lemma? Ask for a bridge or a proof via the main theorem where it helps (as in #179 and #182). |
+| 5 | reviewer | for each derived theorem: is it a specialisation of a main theorem, a re-proof of a main lemma inside the pull request, or ordinary reuse of a general lemma? A fourth case does not show as a derivation: the pull request **generalises** a main theorem, which then follows from the new one (#381 dropped a hypothesis of two flagged main theorems). For flagged theorems the agent reports which way the relation runs, in `proofs/<ID>.txt` and its report. Ask for a bridge, a proof via the main theorem, or main's theorem as a corollary of the new one, where it helps (as in #179 and #182). |
 
 The run costs tokens, so it is worth claiming on the review bus before starting, so that two reviewers don't both pay. Nothing here blocks a merge.
 
@@ -37,7 +37,7 @@ Run everything from a checkout of main: it is the base, and it holds the copy of
 git fetch upstream pull/123/head:pr-123
 git worktree add ../pr-123 pr-123                          # the head; never run its scripts
 
-python3 scripts/derivation_probe.py warm . --lean-project .github/ci-lean-env --cache ../probe-cache   # once, or on a schedule
+python3 scripts/derivation_probe.py warm . --lean-project .github/ci-lean-env --cache ../probe-cache   # optional: before a batch of probes
 python3 scripts/derivation_probe.py prepare . ../pr-123 --out ../probe-123 --flagged-only
 python3 scripts/derivation_probe.py build ../probe-123 --lean-project .github/ci-lean-env --cache ../probe-cache
 # hand ../probe-123/BRIEF.md to the agent; it calls:

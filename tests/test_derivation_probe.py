@@ -276,6 +276,8 @@ class CheckTests(unittest.TestCase):
                    "base": tmp, "head": tmp, "lean": {}, "main_theorems": {"K.A.thm_a": f"{G}.A",
                                                                            "K.A.thm_b": f"{G}.A"}}
             lean_used = {"T1": ["K.A.thm_a"], "T2": ["K.A.thm_b"], "T3": ["K.A.thm_b"]}
+            (out / "proofs" / "T2.txt").write_text("Main's thm_b follows from it:\n it generalises main.\n",
+                                                   encoding="utf-8")
             real = D.run_attempt
             D.run_attempt = lambda out_, tid, f, **kw: {"status": "ok", "used": lean_used[tid], "type_consts": []}
             try:
@@ -283,12 +285,26 @@ class CheckTests(unittest.TestCase):
             finally:
                 D.run_attempt = real
         res = {r["task"]: r["result"] for r in rep["rows"]}
+        self.assertEqual(rep["rows"][1]["agent_note"], "Main's thm_b follows from it: it generalises main.")
         self.assertEqual(res["T1"], "derived, through only main theorems the pull request's own proof uses")
         self.assertEqual(res["T2"], "derived")
         self.assertIn("only through a tactic: thm_b", res["T3"])
         md = D.render_markdown(rep)
         self.assertIn("`K.A.thm_a` (elsewhere on main; in the PR's own proof)", md)
         self.assertIn("| 2 (9) |", md)
+        self.assertIn("- T2 `t2`: Main's thm_b follows from it: it generalises main.", md)
+
+    def test_flagged_main_theorems_ask_for_the_direction(self):
+        task = {"id": "T1", "target": "N.new", "module": "K.New", "path": "lean/K/New.lean", "pr_proof_lines": 9,
+                "statement": ": True", "allowed": [],
+                "shortlist": [{"name": "K.A.close", "module": "K.A", "statement": ": True", "concept": [1, 0.72]},
+                              {"name": "K.A.far", "module": "K.A", "statement": ": True", "concept": [2, 0.2]},
+                              {"name": "K.A.doc", "module": "K.A", "statement": ": True", "doc": [1, 3.0]}]}
+        md = D.task_markdown(task, {"head": "/h", "base": "/b"}, Path("/o"))
+        self.assertIn("flags these main theorems as close to this one: `K.A.close` (0.72).", md)
+        self.assertNotIn("`K.A.far` (0.2)", md)
+        task["shortlist"] = task["shortlist"][1:]
+        self.assertNotIn("flags these main theorems", D.task_markdown(task, {"head": "/h", "base": "/b"}, Path("/o")))
 
 
 class PrepareTests(unittest.TestCase):
@@ -346,6 +362,7 @@ class PrepareTests(unittest.TestCase):
         self.assertIn("untrusted data", brief)
         self.assertIn(f"run {self.out.resolve()} <ID>", brief)
         self.assertIn("import GoldbachCircleToolkit.NewKit", brief)
+        self.assertIn("a generalisation of it (main's\n   follows from it", brief)
         task = (self.out / "tasks" / "T1.md").read_text(encoding="utf-8")
         self.assertIn("theorem var_le_sq_dev (s : Finset ℕ)", task)
         self.assertIn("`GoldbachCircleToolkit.Variance.centering_identity`", task)

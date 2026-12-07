@@ -43,7 +43,9 @@ from the pull request. `prepare` and `build` refuse to run from inside HEAD.
 
 A derivation shows that a theorem follows from main. Whether that makes it a duplicate
 is the reader's call: a specialisation, a re-proof of a main lemma inside the pull
-request, or ordinary reuse of a general lemma. See docs/tooling/DERIVATION_PROBE.md.
+request, or ordinary reuse of a general lemma. The opposite case, a pull request that
+generalises a main theorem, shows up only if the agent checks it: for a flagged main
+theorem the brief asks which way the relation runs. See docs/tooling/DERIVATION_PROBE.md.
 """
 
 from __future__ import annotations
@@ -541,6 +543,11 @@ def task_markdown(t, manifest, out):
                   + ", ".join(f"`{n}`" for n in t["pr_uses_main"]) + ". A proof through only these",
                   "follows the pull request's route; the report marks it so. A main theorem that replaces",
                   "a step of the pull request's own is the more informative find."]
+    flagged = [c for c in t["shortlist"] if c.get("concept") and c["concept"][1] >= L.DUP_FLAG]
+    if flagged:
+        lines += ["", "The related-results check flags these main theorems as close to this one: "
+                  + ", ".join(f"`{c['name']}` ({c['concept'][1]})" for c in flagged) + ".",
+                  "Say which way the relation runs (rule 6 of the brief)."]
     lines += ["",
              "## Shortlist: main theorems ranked as related", "",
              "| concept rank | docstring rank | module | theorem | statement |", "|---|---|---|---|---|"]
@@ -601,9 +608,17 @@ Rules:
    metaprogramming, `#eval`, and imports outside Mathlib and the toolkit.
 4. Budget: at most 8 runs per task. Stop earlier if no main theorem can help, and write why.
 5. Write only under `{out}/`. Do not run `lean` or `lake` yourself.
+6. When a task file lists flagged main theorems, say for each which way the relation runs:
+   the pull request's theorem is a special case of main's, a generalisation of it (main's
+   follows from it, for example because it drops a hypothesis), the same statement, or
+   neither. A derivation from main does not show a generalisation. If it is cheap, try the
+   reverse in a scratch file under `work/`: prove main's flagged theorem from the pull
+   request's theorem, without citing main's theorem itself. `run` compiles it against the
+   task's build, where the pull request's proof is `sorry`; that is fine for this question.
+   Write the answer in one or two lines in `proofs/<ID>.txt`, also when you have a proof.
 
 When you are done, run `python3 {script} verify {out} --md` and report its table, plus,
-for each task you gave up on, the reason.
+for each task you gave up on, the reason, and the direction of each flagged relation.
 """
 
 
@@ -1208,12 +1223,16 @@ def verify(out, man=None):
         f = out / "proofs" / f"{t['id']}.lean"
         note = out / "proofs" / f"{t['id']}.txt"
         row = {"task": t["id"], "target": t["target"], "pr_proof_lines": t["pr_proof_lines"]}
+        agent_note = (" ".join(note.read_text(encoding="utf-8", errors="replace").split())[:300]
+                      if note.is_file() else None)
         if not f.is_file():
             row["result"] = "no proof"
-            if note.is_file():
-                row["note"] = " ".join(note.read_text(encoding="utf-8", errors="replace").split())[:300]
+            if agent_note:
+                row["note"] = agent_note
             rows.append(row)
             continue
+        if agent_note:  # with a proof: for example which way a flagged relation runs
+            row["agent_note"] = agent_note
         text = f.read_text(encoding="utf-8", errors="replace")
         if env is None or "build" not in t:
             row["result"] = "not checked: run `build` first" + (" for this task" if env else "")
@@ -1257,7 +1276,8 @@ def render_markdown(rep):
     lines = ["### Derivation probe", "",
              "Each row: can the theorem be proved from results already on main (plus the pull request's "
              "own lemmas that its proof uses)? A derivation shows dependence, not duplication: the reader "
-             "decides whether it is a specialisation, a re-proof of a main lemma, or ordinary reuse.", "",
+             "decides whether it is a specialisation, a re-proof of a main lemma, or ordinary reuse. A pull "
+             "request that generalises a main theorem does not show as a derivation: see the agent's notes.", "",
              "| task | theorem | result | main theorems used | proof lines (the PR's own) |", "|---|---|---|---|---|"]
     for r in rep["rows"]:
         derived = r["result"].startswith("derived")
@@ -1274,6 +1294,10 @@ def render_markdown(rep):
             pl = f"{r.get('proof_lines', '')}" + (f" + {r['helper_lines']} in helpers" if r.get("helper_lines") else "")
             pl += f" ({r['pr_proof_lines']})"
         lines.append(f"| {r['task']} | `{short(r['target'])}` | {_cell(res, 240)} | {used} | {pl} |")
+    notes = [r for r in rep["rows"] if r.get("agent_note")]
+    if notes:
+        lines += ["", "The agent's notes (`proofs/<ID>.txt`, not checked):"]
+        lines += [f"- {r['task']} `{short(r['target'])}`: {_cell(r['agent_note'])}" for r in notes]
     if rep.get("not_selected"):
         lines += ["", f"Not probed (not selected): {len(rep['not_selected'])} theorems."]
     if rep.get("short_proofs"):
