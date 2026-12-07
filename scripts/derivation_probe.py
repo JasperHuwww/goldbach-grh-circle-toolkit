@@ -970,6 +970,12 @@ def main_plan(base, wanted, pr_modules=()):
     return deps, missing, blocked, per_variant
 
 
+def compiled_modules(d):
+    """Modules with an `.olean` under directory `d`."""
+    d = Path(d)
+    return {f.relative_to(d).with_suffix("").as_posix().replace("/", ".") for f in d.rglob("*.olean")} if d.is_dir() else set()
+
+
 def toolkit_modules(root):
     """Every module under the toolkit's roots in checkout `root`."""
     out = []
@@ -1028,6 +1034,10 @@ def build(out, lean_project, elan_home=None, cache=None, jobs=None, sandbox="aut
     # main modules: the selected tasks' shortlisted kits and whatever the pull request's modules import
     wanted = {c["module"] for t in selected for c in t["shortlist"]}
     wanted |= {t["module"] for t in selected if t.get("strip_main")}  # a reverse task's main theorem
+    if any(t.get("strip_main") for t in selected):
+        # every kit an earlier build left in build/main is linked into each variant, so a reverse
+        # task must see them all: those that import its stripped module are compiled again
+        wanted |= compiled_modules(main_dir)
     for m in pr_modules:
         f = module_source(head, m)
         if f.is_file():

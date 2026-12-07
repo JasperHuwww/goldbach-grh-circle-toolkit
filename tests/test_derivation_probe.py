@@ -814,6 +814,29 @@ class ReverseTests(unittest.TestCase):
         self.assertIn("f x ^ 2 := sorry", uses)
         self.assertEqual(man["tasks"][1]["build"], str(v))  # R1's build is kept
 
+    def test_kits_from_an_earlier_build_that_import_the_stripped_module_are_compiled_again(self):
+        # the pull request's kit imports only Mathlib, so R1 alone never needs `UsesEnergyKit`;
+        # but T1 (built first) shortlists `via`, which leaves main's `UsesEnergyKit` in
+        # build/main, compiled against main's real proof, and every variant links build/main
+        K = "lean/GoldbachCircleToolkit/"
+        head = Path(self.tmp.name) / "head-s"
+        shutil.copytree(self.head, head)
+        write_tree(head, {K + "WeightedKit.lean": WEIGHTED_KIT.replace("import GoldbachCircleToolkit.UsesEnergyKit\n", "")})
+        out = Path(self.tmp.name) / "probe-s"
+        man = D.prepare(self.base, head, out=out, reverse=True)
+        r1 = next(t for t in man["tasks"] if t["id"] == "R1")
+        self.assertEqual(r1["target"], "GoldbachCircleToolkit.Energy.sum_sq_nonneg")
+        self.assertIn("GoldbachCircleToolkit.UsesEnergyKit", {c["module"] for c in man["tasks"][0]["shortlist"]})
+        self._build(out, FakeSandbox(), tasks=["T1"])
+        main_dir = out / "build" / "main" / "GoldbachCircleToolkit"
+        self.assertTrue((main_dir / "UsesEnergyKit.olean").is_file())
+        sb = FakeSandbox()
+        man = self._build(out, sb, tasks=["R1"])
+        self.assertEqual(sorted(sb.calls), ["EnergyKit", "UsesEnergyKit", "WeightedKit"])
+        self.assertLess(sb.calls.index("EnergyKit"), sb.calls.index("UsesEnergyKit"))
+        v = Path(next(t for t in man["tasks"] if t["id"] == "R1")["build"])
+        self.assertFalse(os.path.samefile(main_dir / "UsesEnergyKit.olean", v / "GoldbachCircleToolkit" / "UsesEnergyKit.olean"))
+
     def test_a_theorem_that_cannot_be_stripped_is_not_checked(self):
         out = Path(self.tmp.name) / "probe-x"
         shutil.copytree(self.out, out)
