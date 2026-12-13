@@ -793,7 +793,7 @@
       "output": "ranked matches with import line, cost and permalink; build writes a gzip JSON index"
     },
     {
-      "id": "LEMMA_INDEX",
+      "id": "LEMMA_INDEX_GUIDE",
       "kind": "document",
       "stage": "discover",
       "summary": "引理索引使用说明：检索示例、排序规则、导入成本与局限",
