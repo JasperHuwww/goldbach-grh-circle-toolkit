@@ -31,7 +31,7 @@
 | `scripts/` | 离线工程脚本（目录查询、片段导出、增量编译…） | 可以，但必须带测试与 `docs/catalog.d/` 登记 |
 | `tests/` | 上述脚本的黑盒测试（stdlib `unittest`） | 可以，新增脚本必须加 |
 | `docs/catalog.d/<Id>.json` | agent 工具目录的单文件分片（`schema_version: 1`） | **推荐（零冲突分片）**，新增模块/脚本/文档统一放这里 |
-| `docs/tool_catalog.json` | 历史共享工具目录总表 | **已冻结**：新模块 PR 勿追加；扩充旧模块规则见第 4.1 节 |
+| `docs/tool_catalog.json` | 历史共享工具目录总表 | **已清空**：全部条目已迁入 `docs/catalog.d/`，`entries` 保持为空列表；勿再写入 |
 | `docs/attribution.d/<Id>.md` | 单文件归属、许可与模型声明卡片 | **推荐（零冲突分片）**，新 PR 统一放这里 |
 | `docs/attempts/` 与 `docs/attempts/index.d/` | 平台任务的尝试记录、可编译归约接口与独立索引卡片 | 可以，属于「非验收」内容（勿再追加 `docs/attempts/README.md`） |
 | `docs/*.md` | 导航、技法手册、路线图、踩坑笔记 | 可以 |
@@ -130,15 +130,15 @@ python scripts/tool_catalog.py --id verify_full_mathlib
 | :--- | :--- | :--- |
 | 1 | `lean/GoldbachCircleToolkit/<Name>.lean` | 模块本体（多数以 `Kit` 结尾）：纯 Mathlib，0 `sorry`，标准三公理；短通用名放进模块专属子命名空间 |
 | 2 | `lean/Examples/<Name>Demo.lean` | 至少一个 `theorem <name>Demo …`，端到端调用新模块的主定理（**禁止修改冻结的 `lean/Examples.lean`**，否则门禁报 `[HOTSPOT_MONOLITH]`） |
-| 3 | `docs/catalog.d/<Name>.json` | 单个 `kind: "lean"` JSON 对象（字段见 4.3；文件名须与 `"id"` 一致） |
+| 3 | `docs/catalog.d/<Name>.json` | 单个 `kind: "lean"` JSON 对象（字段见 4.3；文件名须与 `"id"` 一致；`id` 忽略大小写后也须唯一，因为 macOS / Windows 的文件名不分大小写） |
 | 4 | `docs/attribution.d/<Name>.md` | 归属、许可证、生成模型声明与上游来源说明（**勿追加冻结的 `ATTRIBUTION.md`**） |
 
-扩充**已有旧模块**（原条目仍在 `docs/tool_catalog.json` 且原示例在 `lean/Examples.lean`）：
+扩充**已有旧模块**（原示例在 `lean/Examples.lean`）：
 
 - 新增代码直接追加到原模块文件（符合第 10 节）；
 - 新增端到端示例放到独立分片 `lean/Examples/<Name>Demo.lean`（勿改 `lean/Examples.lean`）；
 - 新增归属说明放到 `docs/attribution.d/<Name>.md`（注明原模块作者与本次新增小节）；
-- 工具目录更新二选一：**就地更新** `docs/tool_catalog.json` 中该既有条目的 `symbols`/`references`（仅限修改旧模块，新模块禁止），或在同一 PR 中把该单条记录整体迁移到 `docs/catalog.d/<Name>.json`（二选一，避免两处重复 `id`）。
+- 工具目录：更新该模块的分片 `docs/catalog.d/<Name>.json`（所有条目都已是分片）。
 
 补充：
 
