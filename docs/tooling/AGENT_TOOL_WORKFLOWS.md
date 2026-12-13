@@ -8,6 +8,13 @@ python scripts/tool_catalog.py --query qFiber_energy_identity
 python scripts/tool_catalog.py --id verify_full_mathlib
 ```
 
+**不确定查哪个来源时，先查一遍全仓。** [`kb_search`](KB_SEARCH.md) 一次检索任务尝试记录、路线障碍、工具目录、Lean 定理与文献，按来源列出最相关的条目并标注可信度；死路（尝试记录与障碍）排在最前。中英文查询均可：
+
+```bash
+python scripts/kb_search.py "large sieve"
+python scripts/kb_search.py 奇偶 障碍 --source attempts --source barriers
+```
+
 | 当前任务 | 读取或调用 | 交给下一位 Agent |
 |---|---|---|
 | 选题与查重 | [八台指南](../guides/AGENT_RESEARCH_GUIDE.md)、[社区目录](COMMUNITY_TOOLS_CATALOG.md)、`scan_open_gaps`（本地；只列 catalogue 文件缺失、不判活；自动探测 `gaps.json` 与 `research/gaps.json`，可用 `--gaps` 覆盖）或 `build-agent-atlas`（联网） | 上游 commit、题号、冻结声明、直接依赖 |
