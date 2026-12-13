@@ -1,6 +1,6 @@
 # 归属：2026-12-13 跨猜想阶段审计
 
-- 组件：[阶段报告](../audits/2026-12-13-cross-conjecture-stage.md)、[证据包](../audits/2026-12-13-cross-conjecture-stage-evidence.json)。
+- 组件：[阶段报告](../audits/goldbach-proofs/2026-12-13-cross-conjecture-stage.md)、[证据包](../audits/goldbach-proofs/2026-12-13-cross-conjecture-stage-evidence.json)。
 - 工作性质：固定公开 Git 提交的证明依赖、命题量词、上游归属和外部形式核验记录审计。此 PR 没有复制或改编 Lean 源代码。
 - 来源：`CGandGameEngineLearner/goldbach-proofs` 源文件、合并 PR 元数据和 OpenAI/math 固定 revision `0a7d702ba75db81ba09de7600adeefcd637588c1`；报告提供对应公开来源链接。MIT/Waterloo 页面仅被归属为对其明确指出的上游输入/挑战文件的独立形式检查。
 - 授权范围：GRN 已由用户更正为 GRH。GRH、Corrádi–Kátai、ABC 本身均不作新成果重复计数；其派生结论可记录。#212 单列为 ABC/Witt/高度工具谱系中的主张，本轮未建立经典 ABC 单独蕴含它。

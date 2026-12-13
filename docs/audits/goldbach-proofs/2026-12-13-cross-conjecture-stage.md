@@ -71,4 +71,4 @@ ABC 派生端点中，#10360 的广义 Fermat 结论对固定非零系数及满�
 
 - 日期窗口、SHA、端点陈述、PR 和导入链：[`2026-12-13-cross-conjecture-stage-evidence.json`](2026-12-13-cross-conjecture-stage-evidence.json)。
 - 细粒度来源笔记：`outputs` 工作材料未随本 PR 发布；#212 `uniformFormsBound` 边界审计的关键引用为来源仓库 `AlpogeResearchHeightExceptionCount/Part181Bounds.lean:31–33`、`Part008UniformBound.lean:128–145`、`Part066UniformBoundOfObstruction.lean:220–222` 和 Erdős–Ulam endpoint `:450–451`。
-- 上一阶段的背景核查见 [`2026-12-12-cross-conjecture-stage.md`](2026-12-12-cross-conjecture-stage.md) 和 [`ABC attribution`](../attribution.d/2026-12-12-cross-conjecture-stage.md)；本报告的 Corrádi–Kátai 端点证据与推论单独列在上面的表格、推导及证据 JSON 中。
+- 上一阶段的背景核查见 [`2026-12-12-cross-conjecture-stage.md`](2026-12-12-cross-conjecture-stage.md) 和 [`ABC attribution`](../../attribution.d/2026-12-12-cross-conjecture-stage.md)；本报告的 Corrádi–Kátai 端点证据与推论单独列在上面的表格、推导及证据 JSON 中。
