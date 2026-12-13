@@ -32,4 +32,4 @@
 
 本说明用于显式公式路线筛选。此处仅给初等代数推导，未附Lean模块，没有声称通过Lean内核核验。本文的人工发布授权不表示已经获得人工逐行数学复核或工具库验收；独立AI代理完成了纸面推导与披露范围核对。
 
-归属、许可与生成工具见[归属卡片](attribution.d/BLACKBOX_DIFFERENCE_BUDGET.md)。
+归属、许可与生成工具见[归属卡片](../attribution.d/BLACKBOX_DIFFERENCE_BUDGET.md)。

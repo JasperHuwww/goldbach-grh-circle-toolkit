@@ -6,9 +6,9 @@
 095aa9b7b33305c1604e822dc3010da2e23e7f36 之后新增到
 08392168f420cf88f9412d7c19bd0c7c828a5151 的内容。该增量包含三组顶层
 模块和其支持文件；此前快照的结论见
-[阶段三报告](./2026-12-10-goldbach-cross-conjecture-stage3.md)、
+[阶段三报告](../2026-12-10-goldbach-cross-conjecture-stage3.md)、
 [700041 增量报告](./2026-12-10-goldbach-cross-conjecture-followup-700041.md)
-及 [反射 Chowla 阶段报告](./2026-12-10-reflected-chowla-stage.md)。
+及 [反射 Chowla 阶段报告](../2026-12-10-reflected-chowla-stage.md)。
 
 ## 审查标准
 

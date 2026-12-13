@@ -2,7 +2,7 @@
 
 日期：2026-12-10（Asia/Shanghai）
 上游仓库：[CGandGameEngineLearner/goldbach-proofs](https://github.com/CGandGameEngineLearner/goldbach-proofs)
-固定快照：[3d1c04727ef231d7bb670d75d212236ec6688497](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/3d1c04727ef231d7bb670d75d212236ec6688497)。本补记审查 `5d33e23b6071bf2bf5c713bdaa1192882b5d0481..3d1c04727ef231d7bb670d75d212236ec6688497`：6 个提交、8 个新增路径，无既有路径修改。前一阶段已公开于工具库 [Issue #496](https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit/issues/496)；更早的全库静态普查固定于 `3e5fd9e5f78f72ef63eafddd2625e2f649ea09a2`，其覆盖限制见[固定快照报告](./2026-12-10-goldbach-proofs-results.md)。
+固定快照：[3d1c04727ef231d7bb670d75d212236ec6688497](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/3d1c04727ef231d7bb670d75d212236ec6688497)。本补记审查 `5d33e23b6071bf2bf5c713bdaa1192882b5d0481..3d1c04727ef231d7bb670d75d212236ec6688497`：6 个提交、8 个新增路径，无既有路径修改。前一阶段已公开于工具库 [Issue #496](https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit/issues/496)；更早的全库静态普查固定于 `3e5fd9e5f78f72ef63eafddd2625e2f649ea09a2`，其覆盖限制见[固定快照报告](../2026-12-10-goldbach-proofs-results.md)。
 
 ## 本阶段结论
 

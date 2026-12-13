@@ -16,11 +16,11 @@
   6. `lean/GoldbachCircleToolkit/PlancherelMellinPrimeKit.lean`（420 行）：`L¹ ∩ L²` Plancherel、复 Mellin–Laplace 变换、竖直 Gamma 能量与素数幂裁剪 1 行 Goldbach 桥。
   7. `lean/Examples.lean` + `verify.py`：一键编译全部 7 个模块并审计 26 条公开声明。
 - **内部工具书与实时路线图**：
-  - [`docs/MASTER_TECHNIQUES_HANDBOOK.md`](./MASTER_TECHNIQUES_HANDBOOK.md)（第 1–4 期：含社区主干精粹、PR `#7037` 内核回放复用、零对角 `Re(G²)` 优控与 `comm_deps ≤ 16` 速查表）。
-  - [`docs/LINNIK_GRH_ROADMAP.md`](./LINNIK_GRH_ROADMAP.md)（2026-12-01 09:00 实时冲刺榜 + 8 条高分陷阱排雷清单）。
+  - [`docs/guides/MASTER_TECHNIQUES_HANDBOOK.md`](../guides/MASTER_TECHNIQUES_HANDBOOK.md)（第 1–4 期：含社区主干精粹、PR `#7037` 内核回放复用、零对角 `Re(G²)` 优控与 `comm_deps ≤ 16` 速查表）。
+  - [`docs/research/LINNIK_GRH_ROADMAP.md`](../research/LINNIK_GRH_ROADMAP.md)（2026-12-01 09:00 实时冲刺榜 + 8 条高分陷阱排雷清单）。
 - **核心研究报告与可复现数学脚本**（`research_handoff/`）：
-  - [`research_handoff/reports/linnik_five_unconditional_breakthrough.md`](../research_handoff/reports/linnik_five_unconditional_breakthrough.md)（无条件 $K=5$ 与 $K=6, \eta=43/50$ 精确有理证书及 Lean 4 桥梁）
-  - [`research_handoff/reports/grh_subpolynomial_linnik_six_breakthrough.md`](../research_handoff/reports/grh_subpolynomial_linnik_six_breakthrough.md)（GRH 短区间 Fejér–Gallagher 桥的亚幂次候选方案、逐点 $L^2$ 优控、无条件零点剥离与 $K=4$ $C_1^*$ 相变图）
+  - [`research_handoff/reports/linnik_five_unconditional_breakthrough.md`](../../research_handoff/reports/linnik_five_unconditional_breakthrough.md)（无条件 $K=5$ 与 $K=6, \eta=43/50$ 精确有理证书及 Lean 4 桥梁）
+  - [`research_handoff/reports/grh_subpolynomial_linnik_six_breakthrough.md`](../../research_handoff/reports/grh_subpolynomial_linnik_six_breakthrough.md)（GRH 短区间 Fejér–Gallagher 桥的亚幂次候选方案、逐点 $L^2$ 优控、无条件零点剥离与 $K=4$ $C_1^*$ 相变图）
   - `research_handoff/tools/`：7 个核心可复现 Python LP/证书/Farey X-ray 脚本及 4D 方向数据。
 
 ### 2. 上游 `CGandGameEngineLearner/goldbach-proofs` 公开成果链接
@@ -60,4 +60,4 @@ python research_handoff/tools/test_pointwise_k5_k6_boost.py
 python research_handoff/tools/test_k6_zero_diag_re.py
 ```
 
-切换至新环境后，可直接将本文件（`docs/SESSION_HANDOFF_2026-12-01.md`）与 `docs/LINNIK_GRH_ROADMAP.md` 作为上下文交给助手，选定 `#1 L-goldbach-prescribed-residues-square-root-moduli` 或 `#2 L-goldbach-quadratic-values-many-prime-pairs` 立即开打。
+切换至新环境后，可直接将本文件（`docs/archive/SESSION_HANDOFF_2026-12-01.md`）与 `docs/research/LINNIK_GRH_ROADMAP.md` 作为上下文交给助手，选定 `#1 L-goldbach-prescribed-residues-square-root-moduli` 或 `#2 L-goldbach-quadratic-values-many-prime-pairs` 立即开打。

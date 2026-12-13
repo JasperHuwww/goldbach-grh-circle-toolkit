@@ -1,14 +1,14 @@
 # ChebyshevKernelSieveKit：面向内核验证的 Chebyshev $\psi/\theta$ 筛法、64 位对数网格与 256-bit Moment-SWAR 底座
 
-> **模块路径**：[`lean/GoldbachCircleToolkit/ChebyshevKernelSieveKit.lean`](../lean/GoldbachCircleToolkit/ChebyshevKernelSieveKit.lean)  
+> **模块路径**：[`lean/GoldbachCircleToolkit/ChebyshevKernelSieveKit.lean`](../../lean/GoldbachCircleToolkit/ChebyshevKernelSieveKit.lean)  
 > **依赖**：纯 `import Mathlib`（0 社区依赖，0 `sorry`，严格标准公理集 `[propext, Classical.choice, Quot.sound]`，直接通过 `to_delivery_fragment.py` 与上游 `local_check_proof`）。  
 > **贡献者**：`@xiyveyveyve`（Apache-2.0 许可，独立从零编写，面向 Lean 4.36.0）。
 
 ---
 
-## 1. 解决的核心痛点（对照 `docs/MIDSEG_EXTENSION_NOTES.md`）
+## 1. 解决的核心痛点（对照 `docs/research/MIDSEG_EXTENSION_NOTES.md`）
 
-[`docs/MIDSEG_EXTENSION_NOTES.md`](./MIDSEG_EXTENSION_NOTES.md) 系统总结了把显式 Chebyshev 走步证书（如 $|\psi(x)-x| \le c\sqrt{x}$）从 $2.5\times 10^{10}$ 推进到 $10^{12}$ 乃至更大区间的 4 类结构性瓶颈。`ChebyshevKernelSieveKit` 将一套**通用的、与具体题目和常数解耦的纯 Mathlib 内核算术基础设施**沉淀为可复用定理库，逐项化解这些瓶颈：
+[`docs/research/MIDSEG_EXTENSION_NOTES.md`](./MIDSEG_EXTENSION_NOTES.md) 系统总结了把显式 Chebyshev 走步证书（如 $|\psi(x)-x| \le c\sqrt{x}$）从 $2.5\times 10^{10}$ 推进到 $10^{12}$ 乃至更大区间的 4 类结构性瓶颈。`ChebyshevKernelSieveKit` 将一套**通用的、与具体题目和常数解耦的纯 Mathlib 内核算术基础设施**沉淀为可复用定理库，逐项化解这些瓶颈：
 
 | `MIDSEG_EXTENSION_NOTES.md` 瓶颈 | 原方案痛点 | `ChebyshevKernelSieveKit` 的纯 Mathlib 解法 | 核心公开定理 |
 | :--- | :--- | :--- | :--- |
@@ -66,7 +66,7 @@
 
 ## 4. 快速调用示例与复验命令
 
-完整可编译示例见 [`lean/Examples.lean`](../lean/Examples.lean) 中的 Examples 22a–22c（`chebyshevLogGrid64BitDemo`、`chebyshevPolyCntWtCTreeDemo`、`chebyshevRoomGuardAndWheelDemo`）。
+完整可编译示例见 [`lean/Examples.lean`](../../lean/Examples.lean) 中的 Examples 22a–22c（`chebyshevLogGrid64BitDemo`、`chebyshevPolyCntWtCTreeDemo`、`chebyshevRoomGuardAndWheelDemo`）。
 
 ```bash
 # 1. 全仓 Lean 4.36.0 + Mathlib 编译与严格三公理审计

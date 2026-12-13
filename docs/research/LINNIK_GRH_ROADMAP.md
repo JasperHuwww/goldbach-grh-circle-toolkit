@@ -29,17 +29,17 @@
 - **命题**：$\forall B \in \mathbb{N},\;\exists A \in \mathbb{N},\;\forall \varepsilon > 0,\;\exists N_0,\;\forall N \ge N_0,\; 3 \le R \le \sqrt{N}/(\log N)^A$，存在例外模数集 $T \subseteq [3, R]$（$|T| \le R/(\log N)^B$），使对所有 $q \in [3, R] \setminus T$ 及**所有**互素剩余类对 $(a, b)$，可容许偶数中不能写成 $p + r = n$（$p \equiv a, r \equiv b \pmod q$）的例外至多 $\varepsilon N / q$。
 - **为什么首选（工程最干净 + 当前可解最高分）**：
   - 精确主项为 $\frac{q}{\varphi(q)^2}\mathfrak{S}_q(n) n \asymp N/q$；
-  - **无需 Lichtman 筛法**！用无条件 GRH（`Main`）消除 Siegel 零点与固定模误差，再对 $q \le R$ 做模数平均大筛法 / 双线性色散，直接联动本仓库 [`FejerSamplingKit.lean`](../lean/GoldbachCircleToolkit/FejerSamplingKit.lean)（`circlePoly_measure_sampling`）、[`VinogradovReciprocalKit.lean`](../lean/GoldbachCircleToolkit/VinogradovReciprocalKit.lean) 与主干轻量底座 `FrontierGrhMediumZones`（`comm_deps = 1`）。
+  - **无需 Lichtman 筛法**！用无条件 GRH（`Main`）消除 Siegel 零点与固定模误差，再对 $q \le R$ 做模数平均大筛法 / 双线性色散，直接联动本仓库 [`FejerSamplingKit.lean`](../../lean/GoldbachCircleToolkit/FejerSamplingKit.lean)（`circlePoly_measure_sampling`）、[`VinogradovReciprocalKit.lean`](../../lean/GoldbachCircleToolkit/VinogradovReciprocalKit.lean) 与主干轻量底座 `FrontierGrhMediumZones`（`comm_deps = 1`）。
 
 ### 2. `L-goldbach-quadratic-values-many-prime-pairs`（`1,371 pt` | `active_claims = 1` | `pending = 0`）
 - **命题**：对任意正首项整系数二次多项式 $P$，至多 $C N^{3/7 + \varepsilon}$ 个 $n \in [1, N]$ 满足 $z = 2 P(n) \le 2$ 或素数对表示数 $< c z / (\log z)^2$。
 - **为什么值得冲刺**：
   - **无移动素数窗障碍、无需重型筛法**；
-  - 结合 `Main`（GRH）、主干轻量底座 `GrhGoldbachExceptionDensity`（`comm_deps = 1`）、本仓库 [`PlancherelMellinPrimeKit.lean`](../lean/GoldbachCircleToolkit/PlancherelMellinPrimeKit.lean)（`mangoldtConv_le_primePairCount`），以及二次多项式的经典加性能量界 $E_2(A) \ll N^\varepsilon |A|^2$ 与圆法高阶矩（架构直接参考已合并的 `QuarticProgressionGoldbachValues`），路径非常清晰。
+  - 结合 `Main`（GRH）、主干轻量底座 `GrhGoldbachExceptionDensity`（`comm_deps = 1`）、本仓库 [`PlancherelMellinPrimeKit.lean`](../../lean/GoldbachCircleToolkit/PlancherelMellinPrimeKit.lean)（`mangoldtConv_le_primePairCount`），以及二次多项式的经典加性能量界 $E_2(A) \ll N^\varepsilon |A|^2$ 与圆法高阶矩（架构直接参考已合并的 `QuarticProgressionGoldbachValues`），路径非常清晰。
 
 ### 3. `L-goldbach-linnik-six-subpower-shift`（`1,358 pt` | `active_claims = 1` | `pending = 0`）
 - **命题**：$\forall \varepsilon > 0$，充分大偶数 $N = p + q + \sum_{i=1}^6 2^{a_i}$ 且 $\sum 2^{a_i} \le N^\varepsilon$。
-- **Packet 2 进展**。在模 $55335$、$C_1=6.7814$ 的六幂实验中，去掉原点附近不可能出现的二、三次项，并用两条四进制 Markov 链检验拟合出的多项式。计入检验点后，两组候选比值约为 $0.72221$、$0.96126$。其他候选仍可重拟合，逐点证书和全模尾界仍待证明。[体内检验点、必要条件与复算](../research_handoff/reports/grh_subpolynomial_linnik_six_breakthrough.md#packet-2-的必要条件与独立检验点)
+- **Packet 2 进展**。在模 $55335$、$C_1=6.7814$ 的六幂实验中，去掉原点附近不可能出现的二、三次项，并用两条四进制 Markov 链检验拟合出的多项式。计入检验点后，两组候选比值约为 $0.72221$、$0.96126$。其他候选仍可重拟合，逐点证书和全模尾界仍待证明。[体内检验点、必要条件与复算](../../research_handoff/reports/grh_subpolynomial_linnik_six_breakthrough.md#packet-2-的必要条件与独立检验点)
 - 短区间局部化和筛法输入见[上游讨论 #7071](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/7071)。
 
 ---

@@ -1,6 +1,6 @@
 # Junk-value and vacuous-range audit of goldbach-proofs (2026-12-02)
 
-Run with `scripts/audit_statements.py repo` on goldbach-proofs main 9f6ccbb52, using `goldbach.py tasks` (1,286 open tasks) and `goldbach.py catalogue-status` (4,936 gaps, 2,491 proved) taken the same day. The exact frozen statements of all 1,286 open tasks were fetched with `scripts/audit_statements.py fetch` (`--details`). Every item below was checked by hand. See [`docs/JUNK_VALUES.md`](../JUNK_VALUES.md) for the rules.
+Run with `scripts/audit_statements.py repo` on goldbach-proofs main 9f6ccbb52, using `goldbach.py tasks` (1,286 open tasks) and `goldbach.py catalogue-status` (4,936 gaps, 2,491 proved) taken the same day. The exact frozen statements of all 1,286 open tasks were fetched with `scripts/audit_statements.py fetch` (`--details`). Every item below was checked by hand. See [`docs/guides/JUNK_VALUES.md`](../../guides/JUNK_VALUES.md) for the rules.
 
 **Correction (revised version).** The first version of this report matched cut premises to open tasks through their `-- child k en:` wording. That wording is not unique: "Large range: for every x1 above 1, the remaining conditions hold." is used by 15 cuts. The first version therefore covered only the open tasks it could match, and it listed 93 open tasks with findings. This version scans the exact frozen statement of every open task. It also adds the vacuous-range rules V1 and V2.
 

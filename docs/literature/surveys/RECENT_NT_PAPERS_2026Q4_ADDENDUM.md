@@ -2,7 +2,7 @@
 
 本文承接 [RECENT_NT_PAPERS_2025_2026_GOLDBACH.md](RECENT_NT_PAPERS_2025_2026_GOLDBACH.md)，记录 **2026 年 10–12 月**尚未收录的 6 篇 arXiv `math.NT` 前沿预印本（全部经官方 arXiv API `export.arxiv.org` 于 2026-12-08 实时核验编号、作者、发布日期与摘要）。
 
-> **范围说明**：配套 Lean 模块 [`RecentGoldbachSieveMomentsKit.lean`](../lean/GoldbachCircleToolkit/RecentGoldbachSieveMomentsKit.lean) 仅包含受下述论文启发编写的**初等有限辅助引理**（代数转换、任意偶次幂 Markov/Chebyshev 计数、有限和集/对称差计数与区间端点仿射正性），**并未形式化下列论文中的任何主定理或渐近结果**。
+> **范围说明**：配套 Lean 模块 [`RecentGoldbachSieveMomentsKit.lean`](../../../lean/GoldbachCircleToolkit/RecentGoldbachSieveMomentsKit.lean) 仅包含受下述论文启发编写的**初等有限辅助引理**（代数转换、任意偶次幂 Markov/Chebyshev 计数、有限和集/对称差计数与区间端点仿射正性），**并未形式化下列论文中的任何主定理或渐近结果**。
 
 | # | arXiv 编号 | 发布日期 | 作者 | 论文标题 | 核心进展（文献记录） | 配套初等辅助引理 |
 |---:|---|---|---|---|---|---|

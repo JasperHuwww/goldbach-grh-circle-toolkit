@@ -1,6 +1,6 @@
 # 2025–2026 最新数论论文调研与哥德巴赫工具化映射
 
-本文系统梳理了 **16 篇 2025–2026 年 arXiv `math.NT` 最新预印本**（全部经 arXiv API 实测核验编号、作者、发布日期与摘要），按哥德巴赫研究路线分类评估其价值，并标明哪些可复用核心桥接引理已通过本仓库纯 Mathlib 模块 [`BinaryBridgeAndRecentGoldbachKit.lean`](../lean/GoldbachCircleToolkit/BinaryBridgeAndRecentGoldbachKit.lean) 形式化落地。
+本文系统梳理了 **16 篇 2025–2026 年 arXiv `math.NT` 最新预印本**（全部经 arXiv API 实测核验编号、作者、发布日期与摘要），按哥德巴赫研究路线分类评估其价值，并标明哪些可复用核心桥接引理已通过本仓库纯 Mathlib 模块 [`BinaryBridgeAndRecentGoldbachKit.lean`](../../../lean/GoldbachCircleToolkit/BinaryBridgeAndRecentGoldbachKit.lean) 形式化落地。
 
 ---
 
@@ -29,7 +29,7 @@
 
 ## 二、本次落地到工具库的纯 Mathlib Lean 4 模块
 
-所有新形式化定理位于 [`lean/GoldbachCircleToolkit/BinaryBridgeAndRecentGoldbachKit.lean`](../lean/GoldbachCircleToolkit/BinaryBridgeAndRecentGoldbachKit.lean)（命名空间 `GoldbachCircleToolkit.RecentGoldbach`，仅 `import Mathlib`，严格标准三公理），配套可编译示例位于 [`lean/Examples/BinaryBridgeAndRecentGoldbachKitDemo.lean`](../lean/Examples/BinaryBridgeAndRecentGoldbachKitDemo.lean)：
+所有新形式化定理位于 [`lean/GoldbachCircleToolkit/BinaryBridgeAndRecentGoldbachKit.lean`](../../../lean/GoldbachCircleToolkit/BinaryBridgeAndRecentGoldbachKit.lean)（命名空间 `GoldbachCircleToolkit.RecentGoldbach`，仅 `import Mathlib`，严格标准三公理），配套可编译示例位于 [`lean/Examples/BinaryBridgeAndRecentGoldbachKitDemo.lean`](../../../lean/Examples/BinaryBridgeAndRecentGoldbachKitDemo.lean)：
 
 1. **Luo–Song 参数化二进制桥（`arXiv:2611.38910`）**：完整证明对任意满足 $1 \le r \le E$ 且 $4 + 2^E \le B$ 的参数，有限哥猜覆盖 $[4, B]$ 自动无条件延拓为精确 $r$ 个正二幂表示（覆盖 $[2r+4, B+(2^{r+1}-2)2^E]$）与至多 $r$ 个正二幂表示（覆盖 $[4, B+(2^{r+1}-2)2^E]$），并直接验证论文显式端点 $H_{18} = 1208925207928610747318272$。
 2. **紧支撑 $\sin^2(\pi x/N)$ 权与加权反射二阶矩归约（`arXiv:2611.38910`）**：证明 `sinSqWeight` 的非负性、$\le 1$、中心反射对称性 $w_N(N-x)=w_N(x)$、半角余弦展开、加权 Cauchy–Schwarz、精确加权反射恒等式，以及由一阶矩下界 + 反射差二阶矩上界直接推出加权卷积严格为正的归约定理。

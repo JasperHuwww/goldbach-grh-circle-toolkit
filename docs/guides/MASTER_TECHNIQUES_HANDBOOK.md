@@ -1,10 +1,10 @@
 # 社区大佬 Lean 4 解析数论工具书 / Master Techniques Handbook
 
 > **定位**：持续低强度精读 `CGandGameEngineLearner/goldbach-proofs` 主干中社区高手已验收合并的证明，剥离具体题目外壳，将**最简洁、零外部依赖、高复用度**的 Lean 4 / 解析数论技巧沉淀为本仓库的内部工具书与纯 Mathlib 工具模块：
-> - [`AnalyticTricksKit.lean`](../lean/GoldbachCircleToolkit/AnalyticTricksKit.lean)（第 1 期）
-> - [`VinogradovReciprocalKit.lean`](../lean/GoldbachCircleToolkit/VinogradovReciprocalKit.lean)（第 2 期）
-> - [`FejerSamplingKit.lean`](../lean/GoldbachCircleToolkit/FejerSamplingKit.lean)（第 2 期）
-> - [`PlancherelMellinPrimeKit.lean`](../lean/GoldbachCircleToolkit/PlancherelMellinPrimeKit.lean)（第 2 期）
+> - [`AnalyticTricksKit.lean`](../../lean/GoldbachCircleToolkit/AnalyticTricksKit.lean)（第 1 期）
+> - [`VinogradovReciprocalKit.lean`](../../lean/GoldbachCircleToolkit/VinogradovReciprocalKit.lean)（第 2 期）
+> - [`FejerSamplingKit.lean`](../../lean/GoldbachCircleToolkit/FejerSamplingKit.lean)（第 2 期）
+> - [`PlancherelMellinPrimeKit.lean`](../../lean/GoldbachCircleToolkit/PlancherelMellinPrimeKit.lean)（第 2 期）
 >
 > **归属原则**：每条技巧严格标注上游启发来源模块；本仓库只收录独立精简重写后的纯 Mathlib 通用引理，不拷贝任何第三方整文件或未公开题目证明。
 
@@ -122,7 +122,7 @@
   - 定义 `tripleRes z := ‖z‖⁶ - 0.148 ‖z‖² - 0.098 Re(z²)`。
   - 与 `|G_L|²` 不同（其物理空间含对角项 $2^a - 2^b = 0$，贡献 $L \cdot N \log N$），**`Re(G_L²)` 的物理空间展开只含和式 $2^a + 2^b > 0$（`zeroPairs L 2 0 = ∅`），对角项严格恒为 0**——即使在 $L = \varepsilon \log_2 N$ 或亚幂次尺度下也绝无对角项爆炸！
   - 在 Ruelle 轨道体上，`‖z‖` 的最大值落在实轴方向（`Im(z)` 明显小于 `Re(z)`），因此 `Re(z²) = (Re z)² - (Im z)²` 能以纯经典 Selberg 上界（$C_1 = 8.008$）精准削平实轴尖峰，将 $\int_0^1 |S|^2 |G_L|^6 dt$ 压到 `1.985 × 2N = 3.97 N`（`< 4N`）。
-- **六幂实验**。在模 $55335$、$C_1=6.7814$ 的六幂实验中，去掉原点附近不可能出现的二、三次项，并用两条四进制 Markov 链检验拟合出的多项式。计入检验点后，两组候选比值约为 $0.72221$、$0.96126$。其他候选仍可重拟合，逐点证书和全模尾界仍待证明。[体内检验点、必要条件与复算](../research_handoff/reports/grh_subpolynomial_linnik_six_breakthrough.md#packet-2-的必要条件与独立检验点)
+- **六幂实验**。在模 $55335$、$C_1=6.7814$ 的六幂实验中，去掉原点附近不可能出现的二、三次项，并用两条四进制 Markov 链检验拟合出的多项式。计入检验点后，两组候选比值约为 $0.72221$、$0.96126$。其他候选仍可重拟合，逐点证书和全模尾界仍待证明。[体内检验点、必要条件与复算](../../research_handoff/reports/grh_subpolynomial_linnik_six_breakthrough.md#packet-2-的必要条件与独立检验点)
 
 ### 工程 D：高频主干底座的 `comm_deps ≤ 16` 传递闭包速查表（`origin/main` `de423746b`）
 在 `goldbach-proofs` 中提交证明前，`outside-guard.mjs closure` 强制要求传递依赖的社区模块总数 `comm_deps ≤ 16`：

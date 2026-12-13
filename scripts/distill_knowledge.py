@@ -14,7 +14,7 @@ Implements three deterministic, zero-LLM capabilities for `goldbach-proofs-resou
        method, sieve weights, Buchstab & parity barriers
      - `L3_CONDITIONAL_GRH_FRONTIER`: Conditional GRH explicit bounds & major-arc bridges
    Computes a composite `0-100` Value Score in `docs/knowledge_distillation_index.json`
-   while emitting a count-free SSOT Markdown navigation guide (`docs/TOOLKIT_TAXONOMY_AND_DISTILLATION.md`).
+   while emitting a count-free SSOT Markdown navigation guide (`docs/tooling/TOOLKIT_TAXONOMY_AND_DISTILLATION.md`).
 
 2. **Secondary Distillation & Signal-to-Noise Grading on Research Attempts (`distill`)**:
    Audits `docs/attempts/*.md` and `research_handoff/reports/*.md` alongside their

@@ -94,4 +94,4 @@ Goldbach、SieveParity、NegMoments、Cuts 等目录纳入了全量静态扫描�
 
 ## 生成与复核声明
 
-由用户授权，使用 OpenAI GPT-6 与 Codex harness 整理，含多个 AI 代理分工的源码审阅；具体应用/harness 版本未核实。没有可据以声称“人类逐行数学复核”的记录。未执行本快照的全量 Lean 构建或传递公理审计。审查归属和公开比较来源见[归属声明](../attribution.d/GOLDBACH_PROOFS_RESULTS_AUDIT_20261210.md)。
+由用户授权，使用 OpenAI GPT-6 与 Codex harness 整理，含多个 AI 代理分工的源码审阅；具体应用/harness 版本未核实。没有可据以声称“人类逐行数学复核”的记录。未执行本快照的全量 Lean 构建或传递公理审计。审查归属和公开比较来源见[归属声明](../../attribution.d/GOLDBACH_PROOFS_RESULTS_AUDIT_20261210.md)。

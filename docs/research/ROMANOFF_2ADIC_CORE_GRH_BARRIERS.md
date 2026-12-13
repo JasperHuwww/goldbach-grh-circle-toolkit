@@ -135,7 +135,7 @@ $$
 3. **Escape from GRH mod $2^m q$ short-interval variance (proof sketch / claim)**: Since $\gcd(29, 3) = 1$, for every active base-4 digit ($d_{\pi(t)} = \pm 1$) the single-digit factor $\frac{1}{4}(1 + e(3\alpha) + e(\alpha + \phi) + e(2\alpha - \phi))$ ($\phi = \pm s/29$) has modulus $\le 1 - c_{29} < 1$ uniformly in $\alpha \in \mathbb{R}/\mathbb{Z}$. Hence $W_0$ has full monotone upper envelope $\frac{q}{\varphi(q)}\mu(W_0^{+, I, q} \cap (\mathbb{Z}/q\mathbb{Z})^\times) = 1 - o(1)$ for every macroscopic block $\Delta = \alpha L$ and every odd $q = o(2^\Delta / L^2)$ (including Mersenne moduli $q = 2^{r'} - 1$).
 4. **Escape from fixed-order Gowers $U^d$ norms (proof sketch / claim)**: For every fixed $d \ge 2$, the $d$-fold carry chain forms a constant-state Markov chain and $\gcd(29, 3) = 1$ prevents local polynomial phase resonance, yielding $\| \mathbf{1}_{W_0} - \mu(W_0) \|_{U^d(U_L)} = O_d(2^{-c_d L})$.
 
-The table below compares $F_\pi(x) \bmod 29$ against the **Tier 1** ($w(x) \le \frac{L}{2} - c\sqrt{L}$, Hamming-weight low-tail set) and **Tier 2** ($w_{\mathrm{alt}}(x) \bmod 16$, alternating-digit-sum set) constructions introduced in [`docs/ROMANOFF_SIEVE_GL2_BARRIERS.md`](https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit/blob/main/docs/ROMANOFF_SIEVE_GL2_BARRIERS.md) (PR #418).
+The table below compares $F_\pi(x) \bmod 29$ against the **Tier 1** ($w(x) \le \frac{L}{2} - c\sqrt{L}$, Hamming-weight low-tail set) and **Tier 2** ($w_{\mathrm{alt}}(x) \bmod 16$, alternating-digit-sum set) constructions introduced in [`docs/research/ROMANOFF_SIEVE_GL2_BARRIERS.md`](https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit/blob/main/docs/research/ROMANOFF_SIEVE_GL2_BARRIERS.md) (PR #418).
 
 | Criterion / Tool | Tier 1: $w(x) \le \frac{L}{2} - c\sqrt{L}$ (#418) | Tier 2: $w_{\mathrm{alt}}(x) \bmod 16$ (#418) | $F_\pi(x) \bmod 29$ |
 | :--- | :--- | :--- | :--- |
@@ -209,7 +209,7 @@ $$
 $$
 and even if the diagonal term $E_1(r)$ is omitted, $\lim_{q \to \infty} D_{\mathrm{no\text{-}diag}}(q; \lambda) \le \frac{1}{\lambda}$.
 
-Consequently, **in the limit $q \to \infty$**, crossing $d_{\mathrm{odd}}(W) > 1/3$ via local odd-modulus weighted Cauchy–Schwarz **necessarily requires** $\lambda < 3 - \frac{\ln 2}{2} \approx \mathbf{2.6534}$ (or $\lambda < 3$ even without the diagonal term)—deriving the $\lambda < 2.6534$ threshold referenced in [`docs/ROMANOFF_SIEVE_GL2_BARRIERS.md`](https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit/blob/main/docs/ROMANOFF_SIEVE_GL2_BARRIERS.md) (PR #418).
+Consequently, **in the limit $q \to \infty$**, crossing $d_{\mathrm{odd}}(W) > 1/3$ via local odd-modulus weighted Cauchy–Schwarz **necessarily requires** $\lambda < 3 - \frac{\ln 2}{2} \approx \mathbf{2.6534}$ (or $\lambda < 3$ even without the diagonal term)—deriving the $\lambda < 2.6534$ threshold referenced in [`docs/research/ROMANOFF_SIEVE_GL2_BARRIERS.md`](https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit/blob/main/docs/research/ROMANOFF_SIEVE_GL2_BARRIERS.md) (PR #418).
 
 ### 5.3 Numerical Verification Table (Python Sieve Verification)
 

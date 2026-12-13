@@ -10,7 +10,7 @@ The same tool indexes this toolkit, and its [`related`](#related-results-check-t
   - `theorem`: an ordinary result;
   - `refutation`: `¬ …`, a known-false statement;
   - `cut`: the cut theorem of a `Cut*` module, whose premises are assumptions;
-  - `vacuous`: an empty quantifier range, rules V1/V2 of [`audit_statements.py`](./JUNK_VALUES.md);
+  - `vacuous`: an empty quantifier range, rules V1/V2 of [`audit_statements.py`](../guides/JUNK_VALUES.md);
 - its **tags**:
   - `RH`/`GRH` when it assumes them (both are proved on main in `Main`, see below);
   - `conditional` when a hypothesis is a whole ∀/∃ statement, i.e. it is a bridge;
@@ -156,11 +156,11 @@ Each hit gives its score, name, `import` line, statement, the shared constants t
     - each side of a relation;
     - each hypothesis.
 
-    A piece shared with a candidate counts 3 / (number of indexed theorems with that piece), at most 1. Short pieces count less, and so does a hypothesis. Together the shared pieces close up to half the gap between the score and 1. Shared pieces are listed as `shape …` in the output. Details and measurements: [`tooling/RELATED_DUPLICATE_CHECK.md`](tooling/RELATED_DUPLICATE_CHECK.md).
+    A piece shared with a candidate counts 3 / (number of indexed theorems with that piece), at most 1. Short pieces count less, and so does a hypothesis. Together the shared pieces close up to half the gap between the score and 1. Shared pieces are listed as `shape …` in the output. Details and measurements: [`tooling/RELATED_DUPLICATE_CHECK.md`](RELATED_DUPLICATE_CHECK.md).
 
 ### Measured on main 5489cb9
 
-These numbers predate the fingerprints of item 11; the current ones, on more pull requests, are in [`tooling/RELATED_DUPLICATE_CHECK.md`](tooling/RELATED_DUPLICATE_CHECK.md). The first commits of the three pull requests, run with `--file`:
+These numbers predate the fingerprints of item 11; the current ones, on more pull requests, are in [`tooling/RELATED_DUPLICATE_CHECK.md`](RELATED_DUPLICATE_CHECK.md). The first commits of the three pull requests, run with `--file`:
 
 | draft (PR) | main-side result | rank, score | next hit |
 |---|---|---|---|
@@ -191,7 +191,7 @@ A score of 0.45 or more means "read this one", not "duplicate". The ranking is a
 python3 scripts/lemma_index.py dupcheck ../toolkit-main . --md
 ```
 
-See [`tooling/RELATED_DUPLICATE_CHECK.md`](tooling/RELATED_DUPLICATE_CHECK.md).
+See [`tooling/RELATED_DUPLICATE_CHECK.md`](RELATED_DUPLICATE_CHECK.md).
 
 ## What it is for
 

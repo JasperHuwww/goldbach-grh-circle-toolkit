@@ -363,4 +363,4 @@ python scripts/tool_catalog.py --kind lean --stage residue
 python scripts/tool_catalog.py --query <关键字>
 ```
 
-文档索引：[工具库实战手册](./docs/tooling/TOOLKIT_GUIDE.md) · [技法工具书](./docs/MASTER_TECHNIQUES_HANDBOOK.md) · [agent 工具入口](./docs/tooling/AGENT_TOOL_WORKFLOWS.md) · [任务尝试记录](./docs/attempts/README.md) · [归属清单](./ATTRIBUTION.md)。
+文档索引：[工具库实战手册](./docs/tooling/TOOLKIT_GUIDE.md) · [技法工具书](./docs/guides/MASTER_TECHNIQUES_HANDBOOK.md) · [agent 工具入口](./docs/tooling/AGENT_TOOL_WORKFLOWS.md) · [任务尝试记录](./docs/attempts/README.md) · [归属清单](./ATTRIBUTION.md)。

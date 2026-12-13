@@ -1,6 +1,6 @@
 # 哥德巴赫路线障碍图谱、围绕 2026 破奇偶方法的初等恒等式与候选命题指南
 
-本文档与配套纯 Mathlib 模块 [`lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean`](../lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean)（命名空间 `GoldbachCircleToolkit.RamareParity`）、结构化数据表 [`docs/route_barriers_2026.json`](./route_barriers_2026.json) 及离线检索脚本 [`scripts/route_barriers.py`](../scripts/route_barriers.py) 共同构成面向 Agent 与研究者的**选题排雷与围绕加权伸缩图/Ramaré 框架的初等代数基础设施**。
+本文档与配套纯 Mathlib 模块 [`lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean`](../../lean/GoldbachCircleToolkit/RamareParityIdentityKit.lean)（命名空间 `GoldbachCircleToolkit.RamareParity`）、结构化数据表 [`docs/route_barriers_2026.json`](../route_barriers_2026.json) 及离线检索脚本 [`scripts/route_barriers.py`](../../scripts/route_barriers.py) 共同构成面向 Agent 与研究者的**选题排雷与围绕加权伸缩图/Ramaré 框架的初等代数基础设施**。
 
 > **能力范围与非过度声明说明（Scope & Accuracy Notice）**
 > - `RamareParityIdentityKit.lean` 形式化的全部定理均为**围绕 Ramaré 分解、潘承洞双 Möbius 拆分、Dirichlet 特征正交化、Mathlib `ArithmeticFunction.liouville` 及共享余因子行列式的初等代数恒等式与有限和 Cauchy–Schwarz 不等式**。
@@ -13,7 +13,7 @@
   python scripts/route_barriers.py --category analytic-zeros
   python scripts/route_barriers.py --status candidate-new
   ```
-- **同时检索外部失败路线台账**（[`docs/route_barriers.d/`](./route_barriers.d/README.md)，目前收录 goldbach-frontier 台账 394 条；未经审稿，只作指引，命中后请读原条目）：
+- **同时检索外部失败路线台账**（[`docs/route_barriers.d/`](../route_barriers.d/README.md)，目前收录 goldbach-frontier 台账 394 条；未经审稿，只作指引，命中后请读原条目）：
   ```bash
   python scripts/route_barriers.py --query "Kloosterman" --brief
   python scripts/route_barriers.py --source goldbach-frontier --category lean --status FALSE --brief

@@ -149,7 +149,7 @@ The helpers `integrable_of_integral_ne_zero`, `summable_of_tsum_ne_zero`, `multi
 - exclude poles explicitly (`a + b ≠ 1`), or state the analytic continuation as a separate definition;
 - cast natural numbers to ℝ before subtracting or dividing;
 - add `BddAbove`/`Set.Nonempty` before `sSup`;
-- check the edge cases no scan sees (`ContDiff ℝ ⊤` means analytic, so write `ContDiff ℝ ∞` for smooth; modulus 0; empty index types; exact endpoints; quantifier scope) with the checklist in [FAILED_ROUTE_LESSONS.md](./FAILED_ROUTE_LESSONS.md).
+- check the edge cases no scan sees (`ContDiff ℝ ⊤` means analytic, so write `ContDiff ℝ ∞` for smooth; modulus 0; empty index types; exact endpoints; quantifier scope) with the checklist in [FAILED_ROUTE_LESSONS.md](../research/FAILED_ROUTE_LESSONS.md).
 
 **Solvers:**
 - run `scripts/audit_statements.py text` on a statement before investing;
@@ -169,4 +169,4 @@ The helpers `integrable_of_integral_ne_zero`, `summable_of_tsum_ne_zero`, `multi
 
 Keep these out of docstrings in delivery files.
 
-The audit of goldbach-proofs main on 2026-12-02 is in [`docs/audits/2026-12-02-junk-value-audit.md`](./audits/2026-12-02-junk-value-audit.md).
+The audit of goldbach-proofs main on 2026-12-02 is in [`docs/audits/goldbach-proofs/2026-12-02-junk-value-audit.md`](../audits/goldbach-proofs/2026-12-02-junk-value-audit.md).
