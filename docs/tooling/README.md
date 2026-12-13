@@ -19,8 +19,8 @@
 
 ## 2. 工具目录（单一事实源）
 
-[`docs/tool_catalog.json`](../tool_catalog.json) 是离线工具目录，`schema_version: 1`，`entries[]` 覆盖 `kind=lean|cli|experiment|document`。
-JSON 本身留在 `docs/` 根，不进本目录：脚本、CI 与其他文档都按这个固定路径读取，只有其中 `document` 条目的 `path` 字段随文档位置更新。
+离线工具目录的每个条目是 [`docs/catalog.d/`](../catalog.d/) 下的一个 `<id>.json` 文件，`schema_version: 1`，覆盖 `kind=lean|cli|experiment|document`。旧的总表 [`docs/tool_catalog.json`](../tool_catalog.json) 仍在原位，`entries` 已为空。
+JSON 本身留在 `docs/` 根，不进本目录：脚本、CI 与其他文档都按这个固定路径读取，文档换位置时改的是对应分片的 `path` 字段。
 
 ```bash
 # 按类别 / 阶段 / id / 关键词查询，stdout 是 JSON 数组，空数组表示零匹配
@@ -35,7 +35,7 @@ Lean 条目另有 `import` / `imports` 字段；把模块路径去掉 `lean/` �
 
 | 脚本 | 作用 |
 | :--- | :--- |
-| [`scripts/tool_catalog.py`](../../scripts/tool_catalog.py) | 查询 `docs/tool_catalog.json`，只读离线。 |
+| [`scripts/tool_catalog.py`](../../scripts/tool_catalog.py) | 查询工具目录（`docs/catalog.d/` 与 `docs/tool_catalog.json` 合并），只读离线。 |
 | [`scripts/plan_fragments.py`](../../scripts/plan_fragments.py) | 从目录的 `imports` 边规划交付片段的导出顺序（依赖在前，共享祖先只出现一次）。 |
 | [`scripts/build-agent-atlas.py`](../../scripts/build-agent-atlas.py) | 联网生成公开题库与讨论索引（`--discussions` 需 `gh`）。 |
 | [`scripts/scan_open_gaps.py`](../../scripts/scan_open_gaps.py) | 列出 catalogue 已登记但本地 checkout 缺失的源文件，并计算社区模块传递依赖闭包（判活请用 desk 的 `catalogue-status` / `tasks`）。 |
@@ -72,7 +72,7 @@ python -m unittest discover -s tests
 
 ## 5. 复验流程（改动本仓后）
 
-1. **改文档位置或新增文档**：同步更新 [`docs/tool_catalog.json`](../tool_catalog.json) 里该条目的 `path`（以及任何 `references`），再跑 `python scripts/check_tool_catalog.py`。
+1. **改文档位置或新增文档**：同步更新 `docs/catalog.d/<id>.json` 里该条目的 `path`（以及任何 `references`），再跑 `python scripts/check_tool_catalog.py`。
 2. **改链接**：`python .github/scripts/main_guard.py` 不校验链接，需自己确认相对路径可解析；旧路径不得留残链。
 3. **改脚本 / 目录结构**：`python -m unittest discover -s tests` 全绿。
 4. **改 Lean 模块**：`python verify.py --project "$REPO/lean"`（本仓）或 `scripts/verify_full_mathlib.py`（对接上游交付）。

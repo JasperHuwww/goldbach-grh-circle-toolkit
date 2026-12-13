@@ -29,7 +29,7 @@
 | [`tooling/WINDOWS_WORKFLOW.md`](./tooling/WINDOWS_WORKFLOW.md) | Windows / PowerShell 本地工作流：代理断流、工作区复用、提交前检查。 |
 | [`tooling/DECENTRALIZED_VERIFICATION_SPEC.md`](./tooling/DECENTRALIZED_VERIFICATION_SPEC.md) | 沙箱化分布式增量 Lean 内核验真与 RFC 6962 透明账本（STH + 一致性证明）规范。 |
 | [`tooling/RANKING_SNAPSHOT.md`](./tooling/RANKING_SNAPSHOT.md) | 周期性 S–D 客观引用快照与模块效用评估规范（配套 `scripts/snapshot_rankings.py`）。 |
-| [`tool_catalog.json`](./tool_catalog.json) | 离线工具目录（`schema_version: 1`），机器可读的单一事实源；由 `scripts/tool_catalog.py` 查询。 |
+| [`catalog.d/`](./catalog.d/) | 离线工具目录（`schema_version: 1`），每个条目一个 `<id>.json`，机器可读的单一事实源；由 `scripts/tool_catalog.py` 查询。旧总表 `tool_catalog.json` 的 `entries` 已为空。 |
 
 ## 二、研究 / 做题（`guides/`、`research/`、`literature/surveys/`、`archive/`）
 
@@ -62,8 +62,8 @@
 
 ## 三、维护规则
 
-1. **新增基建文档**放 `docs/tooling/`，并在 [`tool_catalog.json`](./tool_catalog.json) 登记 `kind: "document"` 条目；新增指南放 `docs/guides/`，研究笔记放 `docs/research/`，审计放 `docs/audits/`，不要放在 `docs/` 顶层。
-2. **移动任何被目录索引的文件**时，同步更新 `tool_catalog.json` 的 `path` / `references` 与全仓引用，再跑：
+1. **新增基建文档**放 `docs/tooling/`，并在 `docs/catalog.d/<id>.json` 登记 `kind: "document"` 条目；新增指南放 `docs/guides/`，研究笔记放 `docs/research/`，审计放 `docs/audits/`，不要放在 `docs/` 顶层。
+2. **移动任何被目录索引的文件**时，同步更新对应 `docs/catalog.d/<id>.json` 的 `path` / `references` 与全仓引用，再跑：
    ```bash
    python .github/scripts/main_guard.py
    python scripts/check_tool_catalog.py

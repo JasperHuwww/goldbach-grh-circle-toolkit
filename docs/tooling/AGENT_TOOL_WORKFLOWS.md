@@ -1,6 +1,6 @@
 # Agent 工具入口
 
-从仓库根运行。目录查询只读，可离线运行。stdout 是 JSON 数组，空数组表示零匹配。调度器也可直接读 [tool_catalog.json](../tool_catalog.json) 的 `entries`。路径相对仓库根，`id` 精确匹配，`stage` 和 `kind` 可以组合。
+从仓库根运行。目录查询只读，可离线运行。stdout 是 JSON 数组，空数组表示零匹配。调度器也可直接读 [`docs/catalog.d/`](../catalog.d/) 下每个 `<id>.json` 条目（`docs/tool_catalog.json` 的 `entries` 已为空，只为旧脚本保留）。路径相对仓库根，`id` 精确匹配，`stage` 和 `kind` 可以组合。
 
 ```bash
 python scripts/tool_catalog.py --kind lean --stage residue
