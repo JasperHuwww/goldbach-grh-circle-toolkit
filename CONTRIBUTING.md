@@ -176,7 +176,29 @@ python scripts/tool_catalog.py --id verify_full_mathlib
 - `imports` 必须与该文件顶部的直接 `import` **完全一致且同序**（多写、少写、乱序都会报错）；
 - `id` 全局唯一；`kind` 只能是 `lean` / `cli` / `experiment` / `document`；`stage`、`summary` 非空。
 
-`stage` 的现有取值：`assemble`、`discover`、`explicit-bounds`、`harmonic`、`iterate`、`polynomial`、`residue`、`sieve-linnik`、`verify`。检查脚本只要求它非空，但 `tool_catalog.py --stage` 是按这个枚举筛的——自造值会让新条目筛不出来，请复用现有取值。
+`stage` 只能取下表中的值（定义在 `scripts/tool_catalog.py` 的 `STAGES`，由 `tests/test_catalog_stages.py` 检查；`build_catalog_index.py` 据此把条目归入索引分类）。Lean 模块与数学文档按主题选，CLI 与流程文档按所服务的工作步骤选：
+
+| 类别 | `stage` | 用于 |
+| :--- | :--- | :--- |
+| 主题 | `major-arcs` | 主弧、Dirichlet 特征与 L 函数、显式公式 |
+| 主题 | `zeta` | zeta 零点、对关联、围道积分 |
+| 主题 | `harmonic` | 劣弧、指数和、Fourier 与调和分析 |
+| 主题 | `sieve-linnik` | 筛法、Buchstab 切换、素数计数、Linnik 型论证 |
+| 主题 | `residue` | 剩余类、同余、纤维 |
+| 主题 | `polynomial` | 多项式能量、矩、多项式恒等式 |
+| 主题 | `combinatorics` | 有限与加性组合、图、覆盖 |
+| 主题 | `algebra` | 初等与乘性数论：除数和、分解、完全数 |
+| 主题 | `explicit-bounds` | 显式数值界与证书 |
+| 步骤 | `orient` | 入口与总览 |
+| 步骤 | `discover` | 检索与分拣：引理、任务、文献、相关结果 |
+| 步骤 | `prove` | 生成证明文本的工具 |
+| 步骤 | `assemble` | 打包交付：内联、压缩、裁剪 |
+| 步骤 | `verify` | 提交或合并前的检查与审计 |
+| 步骤 | `iterate` | 修复循环中的约定与协作 |
+| 文档 | `literature` | 文献精要与综述 |
+| 文档 | `research-audit` | 对其他仓库成果的审计 |
+
+旧写法 `major-arc`、`minor-arc`、`sieve`、`polynomial-energy`、`research-survey`、`cross-conjecture-audit` 已统一改为表中的值；`tool_catalog.py --stage` 仍接受这些旧写法。需要新取值时，在同一个 PR 里同时改 `STAGES` 与 `build_catalog_index.py` 的 `STAGE_NORMALIZATION_MAP`。
 
 注意：检查器只保证「写了就一致」，**不保证「该写的都写了」**。漏条目不会让检查失败，但你的模块在 agent 的工具目录里等于不存在。
 

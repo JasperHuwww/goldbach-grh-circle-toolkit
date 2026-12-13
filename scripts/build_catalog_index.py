@@ -132,6 +132,7 @@ STAGE_NORMALIZATION_MAP: dict[str, str] = {
     "additive-combinatorics": "polynomial_combinatorics_finite",
     "residue": "polynomial_combinatorics_finite",
     "finite": "polynomial_combinatorics_finite",
+    "algebra": "polynomial_combinatorics_finite",
     # Category 6: Explicit Bounds, Certificates & Junk-Value Guards
     "explicit-bounds": "explicit_bounds_certs_guards",
     "certificates": "explicit_bounds_certs_guards",
@@ -152,6 +153,8 @@ STAGE_NORMALIZATION_MAP: dict[str, str] = {
     "dead-ends": "literature_dead_ends",
     "attempts": "literature_dead_ends",
     "barriers": "literature_dead_ends",
+    "research-audit": "literature_dead_ends",
+    "cross-conjecture-audit": "literature_dead_ends",
 }
 
 ENTRY_CATEGORY_OVERRIDES: dict[str, str] = {
