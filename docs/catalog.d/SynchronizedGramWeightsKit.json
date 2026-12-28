@@ -2,7 +2,7 @@
   "id": "SynchronizedGramWeightsKit",
   "kind": "lean",
   "stage": "combinatorics",
-  "summary": "Halved Gram products give weights in [0, 1] with mass at least 2^-m. Partitions of unity keep a 1/q share of positive semidefinite mass. Completely positive weights keep half their mass off any triangle-free relation (weighted Mantel), and a certified 5-point example shows positive semidefiniteness is not enough. Also parity spans over ZMod 2 and coherent-list and frame counts.",
+  "summary": "Halved Gram products give weights in [0, 1] with mass at least 2^-m. Partitions of unity keep a 1/q share of positive semidefinite mass. Completely positive weights, including halved products of nonnegative features or of signed tests in [-1, 1], keep half their mass off any triangle-free relation (weighted Mantel), and a certified 5-point example shows positive semidefiniteness is not enough. Also parity spans over ZMod 2 and coherent-list and frame counts.",
   "path": "lean/GoldbachCircleToolkit/SynchronizedGramWeightsKit.lean",
   "symbols": [
     "GoldbachCircleToolkit.SynchronizedGramWeights.halfWeight",
@@ -21,6 +21,9 @@
     "GoldbachCircleToolkit.SynchronizedGramWeights.weighted_mantel",
     "GoldbachCircleToolkit.SynchronizedGramWeights.CompletelyPositive",
     "GoldbachCircleToolkit.SynchronizedGramWeights.completelyPositive_halfWeight",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.BoundedProfile",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.completelyPositive_half_one_add_gram",
+    "GoldbachCircleToolkit.SynchronizedGramWeights.completelyPositive_halfWeight_of_bounded_profiles",
     "GoldbachCircleToolkit.SynchronizedGramWeights.mass_le_two_mul_off_of_completelyPositive",
     "GoldbachCircleToolkit.SynchronizedGramWeights.cycleWeight_counterexample",
     "GoldbachCircleToolkit.SynchronizedGramWeights.heavy_points_span",

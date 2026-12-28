@@ -23,7 +23,8 @@ bounds are applied to arbitrary kernels with nonnegative quadratic form.
   kernel (a Gram kernel of nonnegative features) keeps at least half of its mass
   off a triangle-free relation (`mass_le_two_mul_off_of_completelyPositive`).
   Halved products of nonnegative features are completely positive
-  (`completelyPositive_halfWeight`).
+  (`completelyPositive_halfWeight`), and so are halved products of signed tests
+  with values in `[-1, 1]` (`completelyPositive_halfWeight_of_bounded_profiles`).
 * `cycleWeight_counterexample`: a nonnegative positive semidefinite weight on
   five points, with entries in `[0, 1]`, keeps only `5 / 11` of its mass off the
   5-cycle. Complete positivity cannot be weakened to positive semidefiniteness.
@@ -472,6 +473,52 @@ theorem completelyPositive_halfWeight (V : List (I → J → ℝ))
         (completelyPositive_gram v (hV v (by simp)))).mul
         (completelyPositive_const (c := 1 / 2) (by norm_num))).congr
         fun i j => by ring
+    refine (hv.mul (ih fun w hw => hV w (by simp [hw]))).congr fun i j => ?_
+    simp [halfWeight]
+
+/-- Signed features dominated by a sub-probability profile: `v i x ^ 2 ≤ μ x`
+with `μ ≥ 0` and `∑ x, μ x ≤ 1`. For `μ` uniform this means `v = √μ * s` with
+tests `s i x ∈ [-1, 1]`, so that `gram v i j` is the average of `s i * s j`. -/
+def BoundedProfile (v : I → J → ℝ) : Prop :=
+  ∃ μ : J → ℝ, (∀ x, 0 ≤ μ x) ∧ ∑ x, μ x ≤ 1 ∧ ∀ i x, v i x ^ 2 ≤ μ x
+
+omit [Fintype I] in
+/-- The halved factor of a bounded signed profile is completely positive. Split
+each coordinate into the two nonnegative features `(√μ x ± v i x) / 2`. -/
+theorem completelyPositive_half_one_add_gram {v : I → J → ℝ} (hv : BoundedProfile v) :
+    CompletelyPositive (fun i j => (1 + gram v i j) / 2) := by
+  obtain ⟨μ, hμ0, hμ1, hvμ⟩ := hv
+  let φ : I → J × Bool → ℝ := fun i p =>
+    (Real.sqrt (μ p.1) + (if p.2 then v i p.1 else -v i p.1)) / 2
+  have hφ : ∀ i p, 0 ≤ φ i p := fun i p => by
+    have h := abs_le.1 (Real.abs_le_sqrt (hvμ i p.1))
+    simp only [φ]
+    split_ifs <;> linarith
+  have hg : ∀ i j, gram φ i j = (∑ x, μ x + gram v i j) / 2 := fun i j => by
+    simp only [gram, φ, Fintype.sum_prod_type, Fintype.sum_bool, ite_true]
+    rw [← sum_add_distrib, sum_div]
+    refine sum_congr rfl fun x _ => ?_
+    simp only [Bool.false_eq_true, ite_false]
+    linear_combination (1 / 2 : ℝ) * Real.mul_self_sqrt (hμ0 x)
+  have hc : 0 ≤ (1 - ∑ x, μ x) / 2 := by linarith
+  exact ((completelyPositive_gram φ hφ).add (completelyPositive_const hc)).congr
+    fun i j => by rw [hg]; ring
+
+omit [Fintype I] in
+/-- Halved products whose factors each have nonnegative features or a bounded
+signed profile are completely positive. -/
+theorem completelyPositive_halfWeight_of_bounded_profiles (V : List (I → J → ℝ))
+    (hV : ∀ v ∈ V, (∀ i x, 0 ≤ v i x) ∨ BoundedProfile v) :
+    CompletelyPositive (halfWeight V) := by
+  induction V with
+  | nil => exact (completelyPositive_const zero_le_one).congr fun i j => by simp [halfWeight]
+  | cons v vs ih =>
+    have hv : CompletelyPositive (fun i j => (1 + gram v i j) / 2) := by
+      rcases hV v (by simp) with h | h
+      · exact (((completelyPositive_const zero_le_one).add
+          (completelyPositive_gram v h)).mul
+          (completelyPositive_const (c := 1 / 2) (by norm_num))).congr fun i j => by ring
+      · exact completelyPositive_half_one_add_gram h
     refine (hv.mul (ih fun w hw => hV w (by simp [hw]))).congr fun i j => ?_
     simp [halfWeight]
 
